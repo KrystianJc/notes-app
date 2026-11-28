@@ -51,6 +51,14 @@
         permanent: true
         immediate: true
 
+    - name: Allow HTTP traffic for Ingress through the firewall
+      ansible.posix.firewalld:
+        port: 80/tcp
+        zone: public
+        state: enabled
+        permanent: true
+        immediate: true
+
     - name: Add k3s RPM repository
       ansible.builtin.yum_repository:
         name: rancher-k3s-common
