@@ -32,6 +32,15 @@ def init_db():
 def health():
     return jsonify(status="ok")
 
+@app.route("/ready")
+def ready():
+    try:
+        with pool.connection() as conn:
+            conn.execute("SELECT 1")
+        return jsonify(status="ready")
+    except Exception:
+        return jsonify(status="db unavailable"), 503
+
 @app.route("/notes", methods=["GET"])
 def list_notes():
     with pool.connection() as conn:
@@ -48,6 +57,7 @@ def add_note():
         ).fetchone()
     return jsonify(note), 201
 
+init_db()
+
 if __name__ == "__main__":
-    init_db()
     app.run(host="0.0.0.0", port=5000)
