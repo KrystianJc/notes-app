@@ -17,7 +17,7 @@ spec:
         - name: ghcr-pull
       containers:
         - name: notes-app
-          image: ghcr.io/krystianjc/notes-app:0.1
+          image: ghcr.io/krystianjc/notes-app:0.2
           ports:
             - containerPort: 5000
           env:
@@ -47,7 +47,7 @@ spec:
             failureThreshold: 3
           readinessProbe:
             httpGet:
-              path: /health
+              path: /ready
               port: 5000
             initialDelaySeconds: 5
             periodSeconds: 5
