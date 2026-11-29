@@ -1,0 +1,6 @@
+apiVersion: v2
+name: notes-app
+description: Flask notes API backed by PostgreSQL
+type: application
+version: 0.1.0
+appVersion: "0.2"
