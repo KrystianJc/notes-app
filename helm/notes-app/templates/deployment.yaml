@@ -2,9 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: notes-app
-  namespace: notes
 spec:
-  replicas: 1
+  replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
       app: notes-app
@@ -14,40 +13,40 @@ spec:
         app: notes-app
     spec:
       imagePullSecrets:
-        - name: ghcr-pull
+        - name: {{ .Values.imagePullSecret }}
       containers:
         - name: notes-app
-          image: ghcr.io/krystianjc/notes-app:0.2
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
           ports:
-            - containerPort: 5000
+            - containerPort: {{ .Values.containerPort }}
           env:
             - name: DB_HOST
-              value: db
+              value: {{ .Values.database.host }}
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
-                  name: db-credentials
+                  name: {{ .Values.database.secretName }}
                   key: POSTGRES_USER
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: db-credentials
+                  name: {{ .Values.database.secretName }}
                   key: POSTGRES_PASSWORD
             - name: DB_NAME
               valueFrom:
                 secretKeyRef:
-                  name: db-credentials
+                  name: {{ .Values.database.secretName }}
                   key: POSTGRES_DB
           livenessProbe:
             httpGet:
               path: /health
-              port: 5000
+              port: {{ .Values.containerPort }}
             initialDelaySeconds: 10
             periodSeconds: 10
             failureThreshold: 3
           readinessProbe:
             httpGet:
               path: /ready
-              port: 5000
+              port: {{ .Values.containerPort }}
             initialDelaySeconds: 5
             periodSeconds: 5

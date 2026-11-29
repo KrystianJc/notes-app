@@ -1,1 +1,18 @@
-# Settings for the notes-app chart (filled in the next step)
+# Settings for the notes-app chart
+
+replicaCount: 1
+
+image:
+  repository: ghcr.io/krystianjc/notes-app
+  tag: ""                    # empty = use appVersion from Chart.yaml
+
+imagePullSecret: ghcr-pull
+
+containerPort: 5000
+
+service:
+  port: 80
+
+database:
+  host: db
+  secretName: db-credentials
