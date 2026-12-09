@@ -1,6 +1,6 @@
 # Settings for the notes-app chart
 
-replicaCount: 1
+replicaCount: 2
 
 image:
   repository: ghcr.io/krystianjc/notes-app
