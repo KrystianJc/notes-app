@@ -4,3 +4,4 @@ __pycache__
 .vscode
 ansible/inventory.ini
 ansible/group_vars/servers.yml
+.pytest_cache
