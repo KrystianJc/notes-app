@@ -6,9 +6,35 @@ trigger:
 pool:
   vmImage: ubuntu-latest
 
+variables:
+  DB_HOST: localhost
+  DB_USER: test
+  DB_PASSWORD: test
+  DB_NAME: test
+
 steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: "3.12"
+    displayName: Use Python 3.12
+
   - script: |
-      uname -a
-      python3 --version
-      docker --version
-    displayName: Check agent tools
+      docker run -d --name test-db -p 5432:5432 \
+        -e POSTGRES_USER=$(DB_USER) \
+        -e POSTGRES_PASSWORD=$(DB_PASSWORD) \
+        -e POSTGRES_DB=$(DB_NAME) \
+        postgres:16
+    displayName: Start test database
+
+  - script: pip install -r requirements-dev.txt
+    displayName: Install dependencies
+
+  - script: |
+      for i in {1..30}; do
+        docker exec test-db pg_isready -h localhost -U $(DB_USER) && break
+        sleep 1
+      done
+    displayName: Wait for database
+
+  - script: python -m pytest -v
+    displayName: Run tests
