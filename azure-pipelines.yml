@@ -38,3 +38,12 @@ steps:
 
   - script: python -m pytest -v
     displayName: Run tests
+
+  - task: Docker@2
+    inputs:
+      command: buildAndPush
+      containerRegistry: ghcr
+      repository: krystianjc/notes-app
+      tags: |
+        $(Build.SourceVersion)
+    displayName: Build and push image
