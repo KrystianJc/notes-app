@@ -3,6 +3,8 @@ trigger:
     include:
       - main
 
+pr: none
+
 pool:
   vmImage: ubuntu-latest
 
@@ -47,3 +49,15 @@ steps:
       tags: |
         $(Build.SourceVersion)
     displayName: Build and push image
+
+  - script: |
+      sed -i "s|^  tag: .*|  tag: \"$(Build.SourceVersion)\"|" helm/notes-app/values.yaml
+      git diff
+      git config user.name "Azure Pipelines"
+      git config user.email "pipeline@notes-app.local"
+      git add helm/notes-app/values.yaml
+      git commit -m "Update image tag to $(Build.SourceVersion) [skip ci]"
+      git push "https://krystianjc:${GH_TOKEN}@github.com/KrystianJc/notes-app.git" HEAD:main
+    env:
+      GH_TOKEN: $(GITHUB_PUSH_TOKEN)
+    displayName: Update image tag in Helm values
