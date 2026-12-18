@@ -4,7 +4,7 @@ replicaCount: 2
 
 image:
   repository: ghcr.io/krystianjc/notes-app
-  tag: "c8e61a77f937b8081a2b0faa11cd65993543aa93"
+  tag: "a8fa333ea4aee68b635e17ac832baffa5e5e0888"
 
 imagePullSecret: ghcr-pull
 
