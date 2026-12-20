@@ -12,3 +12,7 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: notes
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
